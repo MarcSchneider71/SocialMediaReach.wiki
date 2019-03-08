@@ -41,19 +41,25 @@ Our plots show outliers and noise in our data. We will use this to set condition
 
 ![heat map of correlation of features](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/01_initial_feature_correlation.png?raw=true)
 
----
+3. Interactions
 
-What we tried: 
-
-## Trial 1 - As is. 
-In this first pass pass we will d
-
-Create a regression model on our variables to determine the effectiveness of the data so far
-Use the regression model to check for accuracy in the perdiction
-Use the regression model to plot an interaction chart to see if our features will work together to predict
-Summarize our findings and suggest next steps if unsucessful
+![Scatter plot of our three features](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/01_interactions.png?raw=true)
 
 
+--- 
+
+## Trial 1 - Minimal cleaning of outliers. 
+
+In this first pass pass we will perform some minimal cleaning of the data to remove outliers and attempt to fit a multi-variable regression line. 
+
+* We attempt to clean the data by removing values with zero and extremely large occurrences
+* Create a regression model on our variables to determine the effectiveness of the data so far
+* Use the regression model to check for accuracy in the prediction
+* Use the regression model to plot an interaction chart to see if our features will work together to predict
+* Summarize our findings and suggest next steps if unsucessful
+
+
+![prediction histogram for initial trial](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/01_predict_hist.png?raw=true)
 
 2. Transform. 
 
