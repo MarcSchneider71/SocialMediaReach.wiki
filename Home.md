@@ -26,7 +26,7 @@ Given the now lack of reach and impression data points, create an accurate estim
 To get started we need to import data from a csv file and add column headers to the file. For this model we will use the pandas library in python to take advantage of the built-in methods of cleaning data and building a regression model. After creating a DataFrame object in pandas, we examine the data to determine how a model could be built. We first look to see if our variables have any usable correlation to the reach variable. Then we test to see if these variables are too correlated to each other. 
 
 ### Multicollinearity Of Features
-Next we look at full correlation. The test here is to make sure that any two of our variables aren't so correlated that the account for the same effect on the dependent variable.
+Next we look at full correlation. The test here is to make sure that any two of our variables aren't so correlated that they account for the same effect on the dependent variable.
 
 1. Create scatter plots of each independent variable against the dependent variable, reach, to see if there is an obvious correlation in the data. 
 
@@ -34,32 +34,34 @@ Next we look at full correlation. The test here is to make sure that any two of 
 ![followers to reach correlation](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/01_followers_correlation.png?raw=true)
 ![comments to reach correlation](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/01_comments_correlation.png?raw=true)
 
-Our plots show outliers and noise in our data. We will use this to set conditions on the data to eliminate outliers
+These plots allow us to see that there are outliers and noise in our data. We will use this to set conditions on the data to eliminate outliers.
 
-2. Test and create a view to check if our independent variables are correlated to each other. Should any two variables be too directly correlated, we will need to throw one out. 
+2. Create a correlation matrix to check how our independent variables are correlated to each other. Should any two variables be too directly correlated, we will need to exclude it. 
 
 ![correlation test of features](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/01_feature_correlation.png?raw=true)
 
 ![heat map of correlation of features](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/01_initial_feature_correlation.png?raw=true)
 
+Given this view we can see that none of our features are more correlated than .75. Which is to say that all of our features are acceptable to use. 
+
 3. Interactions
 
 ![Scatter plot of our three features](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/01_interactions.png?raw=true)
-
 
 --- 
 
 ## Trial 1 - Minimal cleaning of outliers. 
 
-In this first pass pass we will perform some minimal cleaning of the data to remove outliers and attempt to fit a multi-variable regression line. 
+In this first pass, we will perform some minimal cleaning of the data to remove outliers and attempt to fit a multi-variable regression line. 
 
-* We attempt to clean the data by removing values with zero and extremely large occurrences
+* We attempt to clean the data by removing values of zero and extremely large occurrences
 * Create a regression model on our variables to determine the effectiveness of the data so far
 * Use the regression model to check for accuracy in the prediction
-* Use the regression model to plot an interaction chart to see if our features will work together to predict
+* Use the regression model to plot an interaction chart to see if our features will work together
 * Summarize our findings and suggest next steps if unsucessful
 
 
+Ordinary Least Squares summary table: 
 
 | R^2 |  Feature | Coefficient | P-Value |
 |---|---|---|---|
@@ -68,6 +70,7 @@ In this first pass pass we will perform some minimal cleaning of the data to rem
 | |  likes |  9.4501 | 0 |
 | |  comments | -6.1339 | 0|
 
+We used our new linear regression model to test a predicted reach for our data. Below we have a histogram plot showing the accuracy of the results. 
 
 ![prediction histogram for initial trial](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/01_predict_hist.png?raw=true)
 
@@ -90,6 +93,8 @@ Process:
 * Summarize our findings and suggest next steps if unsuccessful
 
 
+Ordinary Least Squares summary table: 
+
 | R^2 |  Feature | Coefficient | P-Value |
 |---|---|---|---|
 | 0.223| Intercept  | 10200. | 0 |  
@@ -107,6 +112,7 @@ In this trial we looked to apply a curvilinear regression to our Comments variab
 
 To do this we will match it with a polynomial regression and use this to adjust the model accordingly. 
 
+Ordinary Least Squares summary table: 
 
 | R^2 |  Feature | Coefficient | P-Value |
 |---|---|---|---|
@@ -135,6 +141,8 @@ Process:
 * Create model on new data
 * Test accuracy of a the model against the training data
 
+Ordinary Least Squares summary table: 
+
 | R^2 |  Feature | Coefficient | P-Value |
 |---|---|---|---|
 | 0.661 | Intercept  | -843.8577 | 0 |  
@@ -155,6 +163,8 @@ In this trial we posit that our comments field may costing our model accuracy. T
 
 Process: 
 *Use just Folowers and Likes to build a model in a similar fashion to previous trials. 
+
+Ordinary Least Squares summary table: 
 
 | R^2 |  Feature | Coefficient | P-Value |
 |---|---|---|---|
@@ -178,6 +188,8 @@ To begin we will use data that has already been grouped by user. There is a sing
 ![Bins](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/06_bins.png?raw=true)
 
 ![correlation of comments after bins](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/06_coor_bins.png?raw=true)
+
+Ordinary Least Squares summary table: 
 
 | R^2 |  Feature | Coefficient | P-Value |
 |---|---|---|---|
@@ -229,6 +241,8 @@ Change the confidence interval to 10% or 90%.
 ![liks corr](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/08_likes_corr.png?raw=true)
 
 ![08 comments corr](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/08_com_corr.png?raw=true)
+
+Ordinary Least Squares summary table: 
 
 | R^2 |  Feature | Coefficient | P-Value |
 |---|---|---|---|
