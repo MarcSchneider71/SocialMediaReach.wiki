@@ -227,16 +227,34 @@ Change the confidence interval to 10% or 90%.
 | |  likes |  2.867 | 0 |
 | |  comments | 6.2121 | 0|
 
+- Here is a histogram view of the accuracy of this latest model against the training data which has had the outliers removed. 
+
 ![accuracy of model against training data](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/08_predict_train.png?raw=true)
+
+- Finally this model seemed good enough to test our accuracy method against an unedited test set of data which was removed before our model was fit:  
 
 ![accuracy of model against test set](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/08_predict_test.png?raw=true)
 
 **Summary of eliminating outliers by relationship:**
 This method has given us the most accurate results, abeit obvious as we have stronghanded the outlier data. We have decided to move forward with this process of removing outliers by ratio to reach. We will keep the cuts symetric and unifrom.
 
-Grouping user by influence.
-- Understand that our large users and small users have very different results and group them
-- Create more accurate predictions with groups.
+You can see our prediction model performed with decent accuracy against an edited data set. 
+
+### Grouping user by influence.
+
+Next we take this process one step further by grouping our users by their follower count. Users that have small following will have a different reactions in performance. Thus as our group size is reduced we can more accurately predict reach for that group.
+
+As a simple test we broke our data into 5 groups with equal volume of variables. However, this creates wider ranges of users as the follower count grows. Meaning there are as many accounts between 1-5,000 as there are between 25,000-65,000.  The difference in range creates slightly different accuracy between groups. If we had more data we could set groups at uniform range. 
+
+[Final Reach Estimate 1 - 5,000 Followers](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/reach_est_1_5k.ipynb)
+
+[Final Reach Estimate 5,000 - 12,500 Followers](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/reach_est_5k_12.5k.ipynb)
+
+[Final Reach Estimate 12,500 - 25,000 Followers](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/reach_est_12.5k_25k.ipynb)
+
+[Final Reach Estimate 25,000 - 65,000 Followers](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/reach_est_25k_65k.ipynb)
+
+[Final Reach Estimate 65,000 and Greater Followers ](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/reach_est_65k_greater.ipynb)
 
 Results: 
 - far more accurate and within reason to a useful tool to the client. 
