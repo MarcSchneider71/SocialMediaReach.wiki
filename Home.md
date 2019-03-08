@@ -7,7 +7,7 @@
 ## Contributors - [Marc Schneider](https://github.com/MarcSchneider71), [Rene Ventrura](https://github.com/rvent) and [Derrick Lewis](https://github.com/lewi0332)
 ---
 
-The requirements of this project are to collect data, store them in either a Pandas dataframe or database, conduct exploratory analysis, and conduct a hypothesis testing using the linear models.
+The requirements of this project are to collect data, store them in either a Pandas dataframe or database, conduct exploratory analysis, and conduct hypothesis testing using the linear models.
 
 Marc Schneider, Rene Ventura and Derrick Lewis collaborated on this project. 
 
@@ -70,17 +70,87 @@ In this first pass pass we will perform some minimal cleaning of the data to rem
 
 ![prediction histogram for initial trial](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/01_predict_hist.png?raw=true)
 
-2. Transform. 
+Summary: 
+We did a minimal amount of cleaning and saw some decent accuracy, but our Root Mean Squared Error was dramatically off. Additionally all values near the low end will product a negative value as the intercept is far below zero. It is impossible for a user with 500 followers to have negative reach. We believe our data might need to be more normally distributed. To try this we will perform a logarithmic transformation of the values before testing the model. 
 
-3. Label Encoding
+## Trial 2 - Logarithmic Transformation of values. 
+
+| R^2 |  Feature | Coefficient | P-Value |
+|---|---|---|---|
+| .507| Intercept  | -1380.14 | 0 |  
+| | followers | 0.0033 | 0 |
+| |  likes |  9.4501 | 0 |
+| |  comments | -6.1339 | 0|
+
+
+## Trial 3 - Curvilinear regression on Comments feature.
+
+06_
+
+| R^2 |  Feature | Coefficient | P-Value |
+|---|---|---|---|
+| .507| Intercept  | -1380.14 | 0 |  
+| | followers | 0.0033 | 0 |
+| |  likes |  9.4501 | 0 |
+| |  comments | -6.1339 | 0|
+
 
 4. Group-by 
 
+| R^2 |  Feature | Coefficient | P-Value |
+|---|---|---|---|
+| .507| Intercept  | -1380.14 | 0 |  
+| | followers | 0.0033 | 0 |
+| |  likes |  9.4501 | 0 |
+| |  comments | -6.1339 | 0|
+
+
 5. Fewer features 
 
-6. Curvilinear regression on Comments
+| R^2 |  Feature | Coefficient | P-Value |
+|---|---|---|---|
+| .507| Intercept  | -1380.14 | 0 |  
+| | followers | 0.0033 | 0 |
+| |  likes |  9.4501 | 0 |
+| |  comments | -6.1339 | 0|
+
+
+## Trial 6 - Label Encoding of the Comments Feature
+
+In this trial we convert comments values into bins to adjust this features weight in the model. 
+
+In previous trials the coefficient of our 'comments' feature was often negative. Additionally, when visualizing a scatter plot of our comments versus reach we did not see an obvious correlation. The data points were clustered in a curve near the x-y axis.
+
+Label encoding will allow us to assign bins to the data and weight them appropriately. We will use this to tansform the coefficient and potentially help our regression become less effected by the 'Comments' field.
+To begin we will use data that has already been grouped by user. There is a single row for each instagram user and the data that follows is the mean of the combined values.
+
+![Bins](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/06_bins.png?raw=true)
+
+![correlation of comments after bins](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/06_coor_bins.png?raw=true)
+
+| R^2 |  Feature | Coefficient | P-Value |
+|---|---|---|---|
+| 0.735| Intercept  | -153.24 | 0.700 |  
+| | followers | 0.0332 | 0 |
+| | likes | 6.3817 | 0 |
+| | comments [1] | -36.5232 | 0.948 |
+| | comments [2] | 103.3595 | 0.855 |
+| | comments [3] | 53.99 | 0.929 |
+
+![Prediction with label encoding](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/06_predict_hist.png?raw=true)
+
+Summary of this trial: 
+Label encoding of our comments feature created a scatterplot that seemed to be able to better add to our coefficients. However, our R-Squared remained near .73 and our Root Mean Square Error of this trial is very large. 
 
 7. Box Cox 
+
+| R^2 |  Feature | Coefficient | P-Value |
+|---|---|---|---|
+| .507| Intercept  | -1380.14 | 0 |  
+| | followers | 0.0033 | 0 |
+| |  likes |  9.4501 | 0 |
+| |  comments | -6.1339 | 0|
+
 
 What didn't work? 
 
