@@ -1,3 +1,19 @@
+# Module 1 Project
+---
+## Flatiron School - NYC
+---
+## Data Science Immersive - Jan 28th, 2019 Cohort
+---
+## Contributors - Marc Schneider, Rene Ventura and Derrick Lewis
+---
+
+The requirements of this project are to collect data 
+
+Marc Schneider, Rene Ventura and Derrick Lewis collaborated on this project 
+
+
+
+
 What were we looking for
 - What we have = core between feature tests
 
@@ -38,4 +54,3 @@ Results:
 
 Future: 
 - Both users and followers act differently by age, gender, geo-region and many other variables. To make this model more accurate we could attempt to add these public variables into the model. 
-
