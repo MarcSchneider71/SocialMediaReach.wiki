@@ -160,7 +160,7 @@ To begin we will use data that has already been grouped by user. There is a sing
 
 Label encoding of our comments feature created a scatterplot that seemed to be able to better add to our coefficients. However, our R-Squared remained near .73, which is great, but not better than others and our Root Mean Square Error of this trial is very large at 11,900. 
 
-7. Box Cox 
+## Trial 7 - Box Cox 
 
 | R^2 |  Feature | Coefficient | P-Value |
 |---|---|---|---|
@@ -169,6 +169,7 @@ Label encoding of our comments feature created a scatterplot that seemed to be a
 | |  likes |  9.4501 | 0 |
 | |  comments | -6.1339 | 0|
 
+--- 
 
 What didn't work? 
 
