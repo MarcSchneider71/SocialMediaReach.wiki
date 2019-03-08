@@ -100,17 +100,26 @@ Process:
 Even after doing a log transform the $R^2$ was just above 21% and the RMSE was over 27,000 on our training data. For our test data, the RMSE was over 100,000(log transform) on the first model with our test dataset and over 200,000 on our second model(log transform and scaled). We conclude that we must do some further analysis on the data. In our next trial, we will see the effects of a curvilinear regression.
 
 
-## Trial 3 - Curvilinear regression on Comments feature.
+## Trial 3 - Polynomial Regression on Comments feature.
 
-06_
+In this trial we looked to apply a curvilinear regression to our Comments variable. As this feature has seemed to create some inaccurate results in a linear regression format. 
+
+To do this we will match it with a polynomial regression and use this to adjust the model accordingly. 
+
 
 | R^2 |  Feature | Coefficient | P-Value |
 |---|---|---|---|
-| .507| Intercept  | -1380.14 | 0 |  
-| | followers | 0.0033 | 0 |
-| |  likes |  9.4501 | 0 |
-| |  comments | -6.1339 | 0|
+| .0.508 | Intercept  | -1264.0783 | 0 |  
+| | followers | 0.0025 | 0.004 |
+| |  likes |  9.5778 | 0 |
+| |  comments | -12.1064 | 0|
+| |  comments^2 | 0.0025 | 0|
 
+![curvilinear accuracy histogram](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/03_predict_hist.png?raw=true)
+
+
+**Summary of Trial 4** - Group-By Trial:
+This trial produced less than ideal R^2 results and poor coefficients.  
 
 ## Trial 4  - Group-by 
 
