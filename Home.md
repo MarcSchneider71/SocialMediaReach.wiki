@@ -195,7 +195,7 @@ Label encoding of our comments feature created a scatterplot that seemed to be a
 
 --- 
 
-# Try again. 
+# Once Again, From the Beginning. 
 
 Until now we have not had great success with our model predicting our dependent variable. So, we started again from the beginning with a deeper data exploration.  
 
