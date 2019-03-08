@@ -53,6 +53,8 @@ Use the regression model to check for accuracy in the perdiction
 Use the regression model to plot an interaction chart to see if our features will work together to predict
 Summarize our findings and suggest next steps if unsucessful
 
+
+
 2. Transform. 
 
 3. Label Encoding
