@@ -95,17 +95,31 @@ We did a minimal amount of cleaning and saw some decent accuracy, but our Root M
 | |  comments | -6.1339 | 0|
 
 
-4. Group-by 
+## Trial 4  - Group-by 
+
+In this trial we will first normalize each users data to their central tendancies before creating coefficiencies.
+Given our eariler trials are producing varied results, we will attempt to group each variable to a central tendancie first. As Instagram's algorithm might produce highly varied results even among the same user, we beleive this process will help normalize against Instagrams algorithm and better predict a normal outcoume.
+
+Process:
+* Import the CSV
+* Clean data
+* Group rows by user and aggregate mean
+* View scatter plot of the data to check for better correlation
+* Create model on new data
+* Test accuracy of a the model against the training data
 
 | R^2 |  Feature | Coefficient | P-Value |
 |---|---|---|---|
-| .507| Intercept  | -1380.14 | 0 |  
-| | followers | 0.0033 | 0 |
-| |  likes |  9.4501 | 0 |
-| |  comments | -6.1339 | 0|
+| 0.661 | Intercept  | -843.8577 | 0 |  
+| | followers | 0.0121 | 0.078 |
+| |  likes |  7.9537 | 0 |
+| |  comments | -7.3598 | 0.002 |
 
 
-5. Fewer features 
+![04 group by prediction histogram](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/04_predict_hist.png?raw=true)
+
+
+## Trial 5 - Fewer features 
 
 | R^2 |  Feature | Coefficient | P-Value |
 |---|---|---|---|
