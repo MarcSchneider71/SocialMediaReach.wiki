@@ -29,11 +29,11 @@ To get started we need to import data from a csv file and add column headers to 
 
 1. Create Scatter plots of each variable against the reach variable to see if there is an obvious correlation in the data. 
 
- 
-
 Create plots to show outliers and noise in our data to make decisions about how to further clean
 Set conditions on the data to eliminate outliers
+
 ---
+
 What we tried: 
 
 ## Trial 1 - As is. 
