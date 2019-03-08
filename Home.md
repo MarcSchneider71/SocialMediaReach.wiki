@@ -76,9 +76,9 @@ We used our new linear regression model to calculate a predicted reach for our d
 
 **Summary of Trial 1** - Initial Trial 
 
-We did a minimal amount of cleaning and saw some decent accuracy, but our Root Mean Squared Error was dramatically off. Additionally all values near the low end will product a negative value as the intercept is far below zero. It is impossible for a user with 500 followers to have negative reach. We believe our data might need to be more normally distributed. To try this we will perform a logarithmic transformation of the values before testing the model. 
+We did a minimal amount of cleaning and saw some decent accuracy, but our Root Mean Squared Error was dramatically off. Additionally, all values near the low end will produce a negative value as the intercept is far below zero. Intuitively it is impossible for a user with 500 followers to have negative reach. We believe our data might need to be more normally distributed. To try this we will perform a logarithmic transformation of the values before testing the model. 
 
-## Trial 2 - Logarithmic Transformation of values. 
+## Trial 2 - Logarithmic Transformation of Values. 
 
 After an initial trial of exploring the data and cleaning it up. We decided to do a log transformation and scale the data.
 
@@ -88,7 +88,6 @@ Process:
 * Observe the data once again before doing a transformation
 * Log transform the training set
 * Scale the data after the log transformation
-* Set conditions on the training data to eliminate outliers
 * Create a regression model on our variables to determine the effectiveness of the data so far
 * Use the regression model to check for accuracy in the prediction across the dataset
 * Summarize our findings and suggest next steps if unsuccessful
@@ -98,7 +97,7 @@ Ordinary Least Squares summary table:
 
 | R^2 |  Feature | Coefficient | P-Value |
 |---|---|---|---|
-| 0.223| Intercept  | 10200. | 0 |  
+| 0.223| Intercept  | 10200.00 | 0 |  
 | | followers | 1952.3737 | 0 |
 | |  likes |  13320.0 | 0 |
 | |  comments | -1029.0807 | 0|
