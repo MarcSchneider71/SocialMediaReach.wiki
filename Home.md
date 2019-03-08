@@ -181,17 +181,17 @@ Ordinary Least Squares summary table:
 
 **Summary of Trial 5:** - Fewer Features:
 
-After running our analysis excluding comments and transforming our independent variables, we determine that this is not our best fitting model based on our $R^2$ and mean squared error value. We still do not have a model that satisfies our goal.
-
+After running our analysis excluding comments in our independent variables, we determine that this is not our best fitting model based on our R^2 and mean squared error value. We still do not have a model that satisfies our goal.
+In the next trial we will reintroduce the Comments as a feature, but perform some feature engineering on the data.
 
 ## Trial 6 - Label Encoding of the Comments Feature
 
-In this trial we convert comments values into bins to adjust this features weight in the model. 
+In this trial, we distribute the comment values into categorical bins. 
 
-In previous trials the coefficient of our 'comments' feature was often negative. Additionally, when visualizing a scatter plot of our comments versus reach we did not see an obvious correlation. The data points were clustered in a curve near the x-y axis.
+In previous trials, the coefficient of our 'comments' feature was often negative. Additionally, when visualizing a scatter plot of our comments versus reach we did not see an obvious correlation. The data points were clustered in a curve near the x-y axis.
 
-Label encoding will allow us to assign bins to the data and weight them appropriately. We will use this to tansform the coefficient and potentially help our regression become less effected by the 'Comments' field.
-To begin we will use data that has already been grouped by user. There is a single row for each instagram user and the data that follows is the mean of the combined values.
+Label encoding will allow us to assign bins to the data and weight them appropriately. We will use this to transform the coefficient and potentially help our regression become less sensitive to the 'comments' field.
+To begin, we will use data that has already been grouped by user. There is a single row for each instagram user and the data that follows is the mean of the combined values.
 
 ![Bins](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/06_bins.png?raw=true)
 
@@ -218,7 +218,7 @@ Label encoding of our comments feature created a scatterplot that seemed to be a
 
 --- 
 
-# Once Again, From the Beginning. 
+# Once Again, from the Beginning. 
 
 Until now we have not had great success with our model predicting our dependent variable. So, we started again from the beginning with a deeper data exploration.  
 
