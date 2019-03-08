@@ -70,7 +70,7 @@ In this first pass pass we will perform some minimal cleaning of the data to rem
 
 ![prediction histogram for initial trial](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/01_predict_hist.png?raw=true)
 
-Summary: 
+**Summary of the initial Trial**: 
 We did a minimal amount of cleaning and saw some decent accuracy, but our Root Mean Squared Error was dramatically off. Additionally all values near the low end will product a negative value as the intercept is far below zero. It is impossible for a user with 500 followers to have negative reach. We believe our data might need to be more normally distributed. To try this we will perform a logarithmic transformation of the values before testing the model. 
 
 ## Trial 2 - Logarithmic Transformation of values. 
@@ -139,8 +139,9 @@ To begin we will use data that has already been grouped by user. There is a sing
 
 ![Prediction with label encoding](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/06_predict_hist.png?raw=true)
 
-Summary of this trial: 
-Label encoding of our comments feature created a scatterplot that seemed to be able to better add to our coefficients. However, our R-Squared remained near .73 and our Root Mean Square Error of this trial is very large. 
+**Summary of Trial 6** - Label Encoding
+
+Label encoding of our comments feature created a scatterplot that seemed to be able to better add to our coefficients. However, our R-Squared remained near .73, which is great, but not better than others and our Root Mean Square Error of this trial is very large at 11,900. 
 
 7. Box Cox 
 
@@ -162,6 +163,36 @@ Remove outliers by Ratio:
 - Understand that this technique may not be ideal, but in this instance our data is not naturally occurring. Instagram's algorithm artificially suppresses or boosts posts skewing our input data.  
 - Test for combinations of variable ratios that would not be logical (1mil followers, 10 likes). 
 - Remove rations symmetrically and uniformly from all three features to maintain even variability.
+
+## Trial 08 - Remove outliers by a relational measure.
+
+After many trials we have learned that while our 3 variables are appropriate for a regression we were still not able to accurately predict the dependent variable.
+In this trial we focused on exploring the data looking to find the most appropriate method to remove outlier data. Instagram's algorithm produces larger variance in individual results. These results had a detremental effect on any prediction results. Eliminating outliers of a single large or small variable has a negative effect on our model as our users vary greatly. A user might have 10,000 comments, which could seem like an outlier, until you see they also have 1mil followers. What is instead a non-normal event is finding a user with 1mil followers with only 1 comment.
+We determined that issues arose when the ratios of certain variables violated normality. As such, we chose to eliminate the upper and lower 10% of the offending ratios to help fit the model. We did this symetrically and uniformally across the three variables to maintain a set that could still have some unbiased relationship.
+For this group we have only included users with followers from 1 to 10,000 to better match the reactions to posts.
+Process:
+work with users that have 0-10k followers.
+Change the confidence interval to 10% or 90%.
+
+![08 follower corr](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/08_fol_corr.png?raw=true)
+
+![liks corr](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/08_likes_corr.png?raw=true)
+
+![08 comments corr](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/08_com_corr.png?raw=true)
+
+| R^2 |  Feature | Coefficient | P-Value |
+|---|---|---|---|
+| 0.749| Intercept  | 40.90 | 0 |  
+| | followers | 0.0898 | 0 |
+| |  likes |  2.867 | 0 |
+| |  comments | 6.2121 | 0|
+
+![accuracy of model against training data](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/08_predict_train.png?raw=true)
+
+![accuracy of model against test set](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/08_predict_test.png?raw=true)
+
+**Summary of eliminating outliers by relationship:**
+This method has given us the most accurate results, abeit obvious as we have stronghanded the outlier data. We have decided to move forward with this process of removing outliers by ratio to reach. We will keep the cuts symetric and unifrom.
 
 Grouping user by influence.
 -Understand that our large users and small users have very different results and group them
