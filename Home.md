@@ -70,17 +70,34 @@ In this first pass pass we will perform some minimal cleaning of the data to rem
 
 ![prediction histogram for initial trial](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/01_predict_hist.png?raw=true)
 
-**Summary of the initial Trial**: 
+**Summary of Trial 1** - Initial Trial 
 We did a minimal amount of cleaning and saw some decent accuracy, but our Root Mean Squared Error was dramatically off. Additionally all values near the low end will product a negative value as the intercept is far below zero. It is impossible for a user with 500 followers to have negative reach. We believe our data might need to be more normally distributed. To try this we will perform a logarithmic transformation of the values before testing the model. 
 
 ## Trial 2 - Logarithmic Transformation of values. 
 
+After an initial trial of exploring the data and cleaning it up. We decided to do a log transformation and scale the data.
+
+Process:
+* Import the data
+* Split the data into a test and training set
+* Observe the data once again before doing a transformation
+* Log transform the training set
+* Scale the data after the log transformation
+* Set conditions on the training data to eliminate outliers
+* Create a regression model on our variables to determine the effectiveness of the data so far
+* Use the regression model to check for accuracy in the prediction across the dataset
+* Summarize our findings and suggest next steps if unsuccessful
+
+
 | R^2 |  Feature | Coefficient | P-Value |
 |---|---|---|---|
-| .507| Intercept  | -1380.14 | 0 |  
-| | followers | 0.0033 | 0 |
-| |  likes |  9.4501 | 0 |
-| |  comments | -6.1339 | 0|
+| 0.223| Intercept  | 10200. | 0 |  
+| | followers | 1952.3737 | 0 |
+| |  likes |  13320.0 | 0 |
+| |  comments | -1029.0807 | 0|
+
+**Summary of Trial 3** - Log Transformation:
+Even after doing a log transform the $R^2$ was just above 21% and the RMSE was over 27,000 on our training data. For our test data, the RMSE was over 100,000(log transform) on the first model with our test dataset and over 200,000 on our second model(log transform and scaled). We conclude that we must do some further analysis on the data. In our next trial, we will see the effects of a curvilinear regression.
 
 
 ## Trial 3 - Curvilinear regression on Comments feature.
@@ -118,18 +135,25 @@ Process:
 
 ![04 group by prediction histogram](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/04_predict_hist.png?raw=true)
 
-**Summary of the Group-By Trial:**
+**Summary of Trial 4** - Group-By Trial:
 In this trial we found the mean of each users data first before determining the coefficients of the model. This lowered our Root Mean Sqaured Error in our accuracy ratio from an ungrouped set. However, our R-Squared has gone down. This Group-By trial had decent results but still not the accuracy we were hoping for. The plot of our correlation of followers to reach creates a view that doesn't suggest a correlation. 
 
 
 ## Trial 5 - Fewer features 
 
+In this trial we posit that our comments field may costing our model accuracy. Thus we create a model with just two features to see if we can more accurately predict. 
+
+Process: 
+*Use just Folowers and Likes to build a model in a similar fashion to previous trials. 
+
 | R^2 |  Feature | Coefficient | P-Value |
 |---|---|---|---|
-| .507| Intercept  | -1380.14 | 0 |  
-| | followers | 0.0033 | 0 |
-| |  likes |  9.4501 | 0 |
-| |  comments | -6.1339 | 0|
+| 0.512| Intercept  | -769.3995 | 0 |  
+| | followers | 0.0587 | 0 |
+| |  likes |  6.5412 | 0 |
+
+**Summary of Trial 5:** = Fewer Features
+After running our analysis excluding comments and transforming our independent variables, we determine that this is not our best fitting model based on our $R^2$ and mean squared error value. We still do not have a model that satisfies our goal.
 
 
 ## Trial 6 - Label Encoding of the Comments Feature
@@ -159,15 +183,6 @@ To begin we will use data that has already been grouped by user. There is a sing
 **Summary of Trial 6** - Label Encoding
 
 Label encoding of our comments feature created a scatterplot that seemed to be able to better add to our coefficients. However, our R-Squared remained near .73, which is great, but not better than others and our Root Mean Square Error of this trial is very large at 11,900. 
-
-## Trial 7 - Box Cox 
-
-| R^2 |  Feature | Coefficient | P-Value |
-|---|---|---|---|
-| .507| Intercept  | -1380.14 | 0 |  
-| | followers | 0.0033 | 0 |
-| |  likes |  9.4501 | 0 |
-| |  comments | -6.1339 | 0|
 
 --- 
 
