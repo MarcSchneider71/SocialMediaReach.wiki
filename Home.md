@@ -171,18 +171,21 @@ Label encoding of our comments feature created a scatterplot that seemed to be a
 
 --- 
 
-What didn't work? 
+# Try again. 
 
-More exploration: 
-- Outliers are more complicated than previously imagined. 
-- It isn't a particular variable that is an outlier, but when a un-normal combination of variables are presented
+Until now we have not had great success with our model predicting our dependent variable. So, we started again from the beginning with a deeper data exploration.  
 
-Remove outliers by Ratio: 
+**Further exploration:**
+- Outliers are more complicated than previously imagined. In removing data that was either very large or very small we may have been removing points that fell very accurately in our prediction.  What we discovered in a deeper exploration is that the real outliers are items that violate a ratio of variables. 
+-Having 2,000 comments on a post is not strange if that post is from a user with 250,000 followers. However if a person with only 20 followers had that same amount of comments, that would violate normality. 
+- Understanding how Instagram's platform and algorithm works allows for these very unnatural results. Additionally, for this model we are not looking to account for these types of occurrences. 
+
+**Remove outliers by Ratio:**
 - Understand that this technique may not be ideal, but in this instance our data is not naturally occurring. Instagram's algorithm artificially suppresses or boosts posts skewing our input data.  
 - Test for combinations of variable ratios that would not be logical (1mil followers, 10 likes). 
-- Remove rations symmetrically and uniformly from all three features to maintain even variability.
+- Remove rations in a manner that is symmetrical and uniform from all three features to maintain even variability of the remaining data.
 
-## Trial 08 - Remove outliers by a relational measure.
+## Final Trial - Remove outliers using a relational measure.
 
 After many trials we have learned that while our 3 variables are appropriate for a regression we were still not able to accurately predict the dependent variable.
 
@@ -217,7 +220,7 @@ Change the confidence interval to 10% or 90%.
 This method has given us the most accurate results, abeit obvious as we have stronghanded the outlier data. We have decided to move forward with this process of removing outliers by ratio to reach. We will keep the cuts symetric and unifrom.
 
 Grouping user by influence.
--Understand that our large users and small users have very different results and group them
+- Understand that our large users and small users have very different results and group them
 - Create more accurate predictions with groups.
 
 Results: 
