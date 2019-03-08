@@ -265,9 +265,9 @@ As a simple test we broke our data into 5 groups with equal volume of variables.
 
 [Final Reach Estimate 65,000 and Greater Followers ](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/reach_est_65k_greater.ipynb)
 
-Results: 
-- far more accurate and within reason to a useful tool to the client. 
-- Caveat of understanding that the client will also understand that inputing obvious outlier cases will not garner a normal prediction. 
+## Results: 
+- We have produced a model that might be useful. However it does not meet the accuracy requirements.
+- This model will certainly need to be used with caveat of understanding that the client inputing obvious outlier cases will not garner a normal prediction. 
 
-Future: 
-- Both users and followers act differently by age, gender, geo-region and many other variables. To make this model more accurate we could attempt to add these public variables into the model. 
+## Future work: 
+Going forward this tool could gain further accuracy with more features. Instagrams algorithm and the natural habits of certain demographics of age, gender, geo-region and many other variables could be used to gain accuracy. 
