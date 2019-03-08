@@ -58,12 +58,12 @@ In this first pass pass we will perform some minimal cleaning of the data to rem
 * Use the regression model to plot an interaction chart to see if our features will work together to predict
 * Summarize our findings and suggest next steps if unsucessful
 
-| $R^2$  |  Feature |   |   |   |
-|---|---|---|---|---|
-| .507| Intercept  | 4  |   |   |   |
-| | followers |  6 |   |   |   |
-| |  likes |   |   |   |   |
-| |  comments |   |   |   |   |
+| R^2 |  Feature | Coefficient | P-Value |
+|---|---|---|---|
+| .507| Intercept  | -1380.14 | 0 |  
+| | followers | 0.0033 | 0 |
+| |  likes |  9.4501 | 0 |
+| |  comments | -6.1339 | 0|
 
 ![prediction histogram for initial trial](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/01_predict_hist.png?raw=true)
 
