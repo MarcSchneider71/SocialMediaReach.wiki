@@ -32,10 +32,15 @@ To get started we need to import data from a csv file and add column headers to 
 ![likes to reach correlation ](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/01_likes_correlation.png?raw=true)
 ![followers to reach correlation](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/01_followers_correlation.png?raw=true)
 ![comments to reach correlation](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/01_comments_correlation.png?raw=true)
-Create plots to show outliers and noise in our data to make decisions about how to further clean
-Set conditions on the data to eliminate outliers
+
+Our plots show outliers and noise in our data. We will use this to set conditions on the data to eliminate outliers
+
+2. Test and create a view to check if our independent variables are correlated to each other. Should any two variables be too directly correlated, we will need to throw one out. 
+
+![correlation test of features](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/01_feature_correlation.png?raw=true)
 
 ![corr heat map image](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/initial_feature_correlation.png?raw=true)
+
 ---
 
 What we tried: 
