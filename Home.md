@@ -1,4 +1,4 @@
-# Module 1 Project
+# Module 2 Project
 ---
 ## Flatiron School - NYC
 ---
@@ -21,27 +21,28 @@ Data: the CSV we have contains one year of data from 5,000 Influencer Level Inst
 
 Given the now lack of reach and impression data points create an accurate estimate of each posts reach and impressions using just the now public information of follower count, number of likes, and number of comments. The ideal would be as accurate as possible, but a 10% range will work for the business.
 
-TRIAL 1
-First pass. In this trial we will:
-Import the data
-Examine the data to determine how a model could be built
-Use descriptive tools to determine which columns to keep in the data
+### Preliminary effort
+
+To get started we need to import data from a csv file and add column headers to the file. For this model we will use the pandas library in python to take advantage of the built in methods of cleaning data and building a regression model. After creating a DataFrame object in pandas we examine the data to determine how a model could be built. We first look to see if our variables have any usable correlation to the reach. Then we test to see if these variables are too correlated to each other. 
+
+### Variable correlation:
+
+1. Create Scatter plots of each variable against the reach variable to see if there is an obvious correlation in the data. 
+
+ 
+
 Create plots to show outliers and noise in our data to make decisions about how to further clean
 Set conditions on the data to eliminate outliers
+---
+What we tried: 
+
+## Trial 1 - As is. 
+In this first pass pass we will d
+
 Create a regression model on our variables to determine the effectiveness of the data so far
 Use the regression model to check for accuracy in the perdiction
 Use the regression model to plot an interaction chart to see if our features will work together to predict
 Summarize our findings and suggest next steps if unsucessful
-
-
-
-
-What were we looking for
-- What we have = core between feature tests
-
-What we tried: 
-
-1 AS is. 
 
 2. Transform. 
 
