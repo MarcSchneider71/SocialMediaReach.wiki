@@ -39,7 +39,7 @@ Our plots show outliers and noise in our data. We will use this to set condition
 
 ![correlation test of features](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/01_feature_correlation.png?raw=true)
 
-![corr heat map image](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/initial_feature_correlation.png?raw=true)
+![heat map of correlation of features](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/01_initial_feature_correlation.png?raw=true)
 
 ---
 
