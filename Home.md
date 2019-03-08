@@ -118,6 +118,9 @@ Process:
 
 ![04 group by prediction histogram](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/04_predict_hist.png?raw=true)
 
+**Summary of the Group-By Trial:**
+In this trial we found the mean of each users data first before determining the coefficients of the model. This lowered our Root Mean Sqaured Error in our accuracy ratio from an ungrouped set. However, our R-Squared has gone down. This Group-By trial had decent results but still not the accuracy we were hoping for. The plot of our correlation of followers to reach creates a view that doesn't suggest a correlation. 
+
 
 ## Trial 5 - Fewer features 
 
@@ -181,10 +184,14 @@ Remove outliers by Ratio:
 ## Trial 08 - Remove outliers by a relational measure.
 
 After many trials we have learned that while our 3 variables are appropriate for a regression we were still not able to accurately predict the dependent variable.
+
 In this trial we focused on exploring the data looking to find the most appropriate method to remove outlier data. Instagram's algorithm produces larger variance in individual results. These results had a detremental effect on any prediction results. Eliminating outliers of a single large or small variable has a negative effect on our model as our users vary greatly. A user might have 10,000 comments, which could seem like an outlier, until you see they also have 1mil followers. What is instead a non-normal event is finding a user with 1mil followers with only 1 comment.
+
 We determined that issues arose when the ratios of certain variables violated normality. As such, we chose to eliminate the upper and lower 10% of the offending ratios to help fit the model. We did this symetrically and uniformally across the three variables to maintain a set that could still have some unbiased relationship.
 For this group we have only included users with followers from 1 to 10,000 to better match the reactions to posts.
+
 Process:
+
 work with users that have 0-10k followers.
 Change the confidence interval to 10% or 90%.
 
