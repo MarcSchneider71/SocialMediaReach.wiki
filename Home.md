@@ -17,17 +17,18 @@ We have been asked to build a predictive model that will estimate the reach of a
 
 Data: the CSV that we have, contains one year of data from 5,000 Influencer Level Instagram users. Influencer level indicates that these users are intending their channel to be viewed as a valuable content medium for advertisers.  
 
-### The project goal:
+### The Project Goal:
 
-Given the now lack of reach and impression data points, create an accurate estimate of reach and impressions using only the now public information of follower count, number of likes, and number of comments. The ideal will be a 10% range.
+Given the now lack of reach and impression data points, create an accurate estimate of reach and impressions using only the now public information of number of followers, number of likes, and number of comments. The ideal will be a prediction with an accuracy within 10%.
 
-### Preliminary effort
+### Preliminary Effort
 
-To get started we need to import data from a csv file and add column headers to the file. For this model we will use the pandas library in python to take advantage of the built in methods of cleaning data and building a regression model. After creating a DataFrame object in pandas we examine the data to determine how a model could be built. We first look to see if our variables have any usable correlation to the reach. Then we test to see if these variables are too correlated to each other. 
+To get started we need to import data from a csv file and add column headers to the file. For this model we will use the pandas library in python to take advantage of the built-in methods of cleaning data and building a regression model. After creating a DataFrame object in pandas, we examine the data to determine how a model could be built. We first look to see if our variables have any usable correlation to the reach variable. Then we test to see if these variables are too correlated to each other. 
 
-### Variable correlation:
+### Multicollinearity Of Features
+Next we look at full correlation. The test here is to make sure that any two of our variables aren't so correlated that the account for the same effect on the dependent variable.
 
-1. Create Scatter plots of each variable against the reach variable to see if there is an obvious correlation in the data. 
+1. Create scatter plots of each independent variable against the dependent variable, reach, to see if there is an obvious correlation in the data. 
 
 ![likes to reach correlation ](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/01_likes_correlation.png?raw=true)
 ![followers to reach correlation](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/01_followers_correlation.png?raw=true)
