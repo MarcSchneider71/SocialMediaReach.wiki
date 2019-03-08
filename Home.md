@@ -70,11 +70,12 @@ Ordinary Least Squares summary table:
 | |  likes |  9.4501 | 0 |
 | |  comments | -6.1339 | 0|
 
-We used our new linear regression model to test a predicted reach for our data. Below we have a histogram plot showing the accuracy of the results. 
+We used our new linear regression model to calculate a predicted reach for our data. Below we have a histogram plot showing the accuracy of the results. 
 
 ![prediction histogram for initial trial](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/01_predict_hist.png?raw=true)
 
 **Summary of Trial 1** - Initial Trial 
+
 We did a minimal amount of cleaning and saw some decent accuracy, but our Root Mean Squared Error was dramatically off. Additionally all values near the low end will product a negative value as the intercept is far below zero. It is impossible for a user with 500 followers to have negative reach. We believe our data might need to be more normally distributed. To try this we will perform a logarithmic transformation of the values before testing the model. 
 
 ## Trial 2 - Logarithmic Transformation of values. 
@@ -122,6 +123,8 @@ Ordinary Least Squares summary table:
 | |  comments | -12.1064 | 0|
 | |  comments^2 | 0.0025 | 0|
 
+We used our new linear regression model to calculate a predicted reach for our data. Below we have a histogram plot showing the accuracy of the results. 
+
 ![curvilinear accuracy histogram](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/03_predict_hist.png?raw=true)
 
 
@@ -150,6 +153,7 @@ Ordinary Least Squares summary table:
 | |  likes |  7.9537 | 0 |
 | |  comments | -7.3598 | 0.002 |
 
+We used our new linear regression model to calculate a predicted reach for our data. Below we have a histogram plot showing the accuracy of the results. 
 
 ![04 group by prediction histogram](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/04_predict_hist.png?raw=true)
 
@@ -199,6 +203,8 @@ Ordinary Least Squares summary table:
 | | comments [1] | -36.5232 | 0.948 |
 | | comments [2] | 103.3595 | 0.855 |
 | | comments [3] | 53.99 | 0.929 |
+
+We used our new linear regression model to calculate a predicted reach for our data. Below we have a histogram plot showing the accuracy of the results. 
 
 ![Prediction with label encoding](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/06_predict_hist.png?raw=true)
 
@@ -252,6 +258,8 @@ Ordinary Least Squares summary table:
 | |  comments | 6.2121 | 0|
 
 - Here is a histogram view of the accuracy of this latest model against the training data which has had the outliers removed. 
+
+We used our linear regression model to calculate a predicted reach for our data. Below we have a histogram plot showing the accuracy of the results against just the training data. 
 
 ![accuracy of model against training data](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/08_predict_train.png?raw=true)
 
