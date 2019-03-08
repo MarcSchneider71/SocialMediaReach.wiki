@@ -58,6 +58,11 @@ In this first pass pass we will perform some minimal cleaning of the data to rem
 * Use the regression model to plot an interaction chart to see if our features will work together to predict
 * Summarize our findings and suggest next steps if unsucessful
 
+| test  |  test |   |   |   |
+|---|---|---|---|---|
+| 2  | 4  |   |   |   |
+|  3 |  6 |   |   |   |
+|   |   |   |   |   |
 
 ![prediction histogram for initial trial](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/01_predict_hist.png?raw=true)
 
