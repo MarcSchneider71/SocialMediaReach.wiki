@@ -102,8 +102,9 @@ Ordinary Least Squares summary table:
 | |  likes |  13320.0 | 0 |
 | |  comments | -1029.0807 | 0|
 
-**Summary of Trial 3** - Log Transformation:
-Even after doing a log transform the $R^2$ was just above 21% and the RMSE was over 27,000 on our training data. For our test data, the RMSE was over 100,000(log transform) on the first model with our test dataset and over 200,000 on our second model(log transform and scaled). We conclude that we must do some further analysis on the data. In our next trial, we will see the effects of a curvilinear regression.
+**Summary of Trial 2** - Log Transformation:
+
+Even after doing a log transform the $$R^2$$ was just above 21% and the RMSE was over 27,000 on our training data. For our test data, the RMSE was over 100,000(log transform) on the first model with our test dataset and over 200,000 on our second model(log transform and scaled). We conclude that we must do some further analysis on the data. In our next trial, we will see the effects of a curvilinear regression.
 
 
 ## Trial 3 - Polynomial Regression on Comments feature.
