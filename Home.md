@@ -134,16 +134,16 @@ This trial produced less than ideal R^2 results and poor coefficients.
 
 ## Trial 4  - Group-by 
 
-In this trial we will first normalize each users data to their central tendancies before creating coefficiencies.
-Given our eariler trials are producing varied results, we will attempt to group each variable to a central tendancie first. As Instagram's algorithm might produce highly varied results even among the same user, we beleive this process will help normalize against Instagrams algorithm and better predict a normal outcoume.
+In this trial, we will first normalize each users data to their central tendencies before creating coefficiencies.
+Given that our earlier trials are producing varied results, we will attempt to group each user to a central tendency first. As Instagram's algorithm might produce highly varied results even among the same user, we believe this process will help normalize against Instagrams algorithm and better predict an accurate reach.
 
 Process:
 * Import the CSV
 * Clean data
-* Group rows by user and aggregate mean
+* Group rows by user and aggregate by mean
 * View scatter plot of the data to check for better correlation
 * Create model on new data
-* Test accuracy of a the model against the training data
+* Test accuracy of the model against the training data
 
 Ordinary Least Squares summary table: 
 
@@ -159,15 +159,17 @@ We used our new linear regression model to calculate a predicted reach for our d
 ![04 group by prediction histogram](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/04_predict_hist.png?raw=true)
 
 **Summary of Trial 4** - Group-By Trial:
-In this trial we found the mean of each users data first before determining the coefficients of the model. This lowered our Root Mean Sqaured Error in our accuracy ratio from an ungrouped set. However, our R-Squared has gone down. This Group-By trial had decent results but still not the accuracy we were hoping for. The plot of our correlation of followers to reach creates a view that doesn't suggest a correlation. 
+
+In this trial, we found the mean of each users data first before determining the coefficients of the model. This lowered the Root Mean Squared Error in our accuracy ratio versus an ungrouped set. However, our R-Squared has gone down. This Group-By trial had decent results but still not the accuracy we were hoping for. The plot of our correlation of followers to reach creates a view that doesn't suggest a correlation. 
 
 
 ## Trial 5 - Fewer features 
 
-In this trial we posit that our comments field may costing our model accuracy. Thus we create a model with just two features to see if we can more accurately predict. 
+In this trial, we posit that our Comments field may be costing our model accuracy. Thus, we create a model with just two features to see if we can more accurately predict the reach. 
 
 Process: 
-*Use just Folowers and Likes to build a model in a similar fashion to previous trials. 
+
+*Use only followers and likes as features in our regression. 
 
 Ordinary Least Squares summary table: 
 
@@ -177,7 +179,8 @@ Ordinary Least Squares summary table:
 | | followers | 0.0587 | 0 |
 | |  likes |  6.5412 | 0 |
 
-**Summary of Trial 5:** = Fewer Features
+**Summary of Trial 5:** - Fewer Features:
+
 After running our analysis excluding comments and transforming our independent variables, we determine that this is not our best fitting model based on our $R^2$ and mean squared error value. We still do not have a model that satisfies our goal.
 
 
