@@ -32,6 +32,7 @@ To get started we need to import data from a csv file and add column headers to 
 Create plots to show outliers and noise in our data to make decisions about how to further clean
 Set conditions on the data to eliminate outliers
 
+![corr heat map image](https://github.com/MarcSchneider71/SocialMediaReach/blob/master/graph_images/initial_feature_correlation.png?raw=true)
 ---
 
 What we tried: 
