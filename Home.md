@@ -230,9 +230,9 @@ Until now we have not had great success with our model predicting our dependent 
 **Remove outliers by Ratio:**
 * Understand that this technique may not be ideal, but in this instance our data is not naturally occurring. Instagram's algorithm artificially suppresses or boosts posts skewing our input data.  
 * Test for combinations of variable ratios that would not be logical (1mil followers, 10 likes). 
-* Remove rations in a manner that is symmetrical and uniform from all three features to maintain even variability of the remaining data.
+* Remove ratios in a manner that is symmetrical and uniform from all three features to maintain even variability of the remaining data.
 
-# Final Trial - Remove outliers using a relational measure.
+# Final Trial - Remove outliers using a relational measure
 
 After many trials we have learned that while our 3 variables are appropriate for a regression we were still not able to accurately predict the dependent variable.
 
