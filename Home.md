@@ -1,5 +1,4 @@
 # Module 2 Project
----
 Flatiron School - NYC
 
 ---
