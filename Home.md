@@ -223,14 +223,14 @@ Label encoding of our comments feature created a scatterplot that seemed to be a
 Until now we have not had great success with our model predicting our dependent variable. So, we started again from the beginning with a deeper data exploration.  
 
 **Further exploration:**
-- Outliers are more complicated than previously imagined. In removing data that was either very large or very small we may have been removing points that fell very accurately in our prediction.  What we discovered in a deeper exploration is that the real outliers are items that violate a ratio of variables. 
--Having 2,000 comments on a post is not strange if that post is from a user with 250,000 followers. However if a person with only 20 followers had that same amount of comments, that would violate normality. 
-- Understanding how Instagram's platform and algorithm works allows for these very unnatural results. Additionally, for this model we are not looking to account for these types of occurrences. 
+* Outliers are more complicated than previously imagined. In removing data that was either very large or very small we may have been removing points that fell very accurately in our prediction.  What we discovered in a deeper exploration is that the real outliers are items that violate a ratio of variables. 
+* Having 2,000 comments on a post is not strange if that post is from a user with 250,000 followers. However if a person with only 20 followers had that same amount of comments, that would violate normality. 
+* Understanding how Instagram's platform and algorithm works allows for these very unnatural results. Additionally, for this model we are not looking to account for these types of occurrences. 
 
 **Remove outliers by Ratio:**
-- Understand that this technique may not be ideal, but in this instance our data is not naturally occurring. Instagram's algorithm artificially suppresses or boosts posts skewing our input data.  
-- Test for combinations of variable ratios that would not be logical (1mil followers, 10 likes). 
-- Remove rations in a manner that is symmetrical and uniform from all three features to maintain even variability of the remaining data.
+* Understand that this technique may not be ideal, but in this instance our data is not naturally occurring. Instagram's algorithm artificially suppresses or boosts posts skewing our input data.  
+* Test for combinations of variable ratios that would not be logical (1mil followers, 10 likes). 
+* Remove rations in a manner that is symmetrical and uniform from all three features to maintain even variability of the remaining data.
 
 # Final Trial - Remove outliers using a relational measure.
 
